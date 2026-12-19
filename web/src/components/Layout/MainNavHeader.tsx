@@ -14,12 +14,12 @@ export const MainNavHeader: FC<Props> = (props) => {
       data-test-id="main-nav-header"
       className={cn(
         // On mobile the bar is too slim for a round light (cut off at the
-        // bottom edge): a wash fading from the logo to the burger instead
-        "bg-brand-color-400 from-brand-color-50/80 bg-linear-to-r to-transparent to-70% md:bg-none",
+        // bottom edge): a flat white bar, the burger sits on a uniform surface
+        "border-brand-color-100 md:bg-brand-color-400 border-b bg-white/95 md:border-b-0",
         "relative isolate overflow-hidden font-light",
         // A slim bar on mobile (room on the right for the fixed burger),
         // the centered logo and name from md
-        "flex items-center px-4 py-3 pr-18 md:justify-center md:p-10",
+        "flex items-center px-5 py-3 pr-18 md:justify-center md:p-10",
         className
       )}
     >

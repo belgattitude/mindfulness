@@ -41,7 +41,9 @@ const FilterRow: FC<{
   const { label, options, selected, getHref } = props;
   return (
     <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-      <p className="text-sm text-neutral-500 md:w-16 md:flex-none">{label}</p>
+      <p className="text-xs text-neutral-500 md:w-16 md:flex-none md:text-sm">
+        {label}
+      </p>
       {/* Wrapped, not scrolling: the selected chips are always visible */}
       <ul className="flex flex-wrap gap-2">
         {options.map((option) => {
@@ -55,14 +57,17 @@ const FilterRow: FC<{
                 scroll={false}
                 aria-current={isSelected ? "true" : undefined}
                 className={clsx(
-                  "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap outline-green-500 transition-colors md:px-4 md:py-2",
+                  "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium whitespace-nowrap outline-green-500 transition-colors md:px-4 md:py-2 md:text-sm",
                   isSelected
                     ? "border-title-color-600 bg-title-color-600 text-white"
                     : "border-brand-color-400 text-title-color-800 hover:bg-brand-color-50 bg-white"
                 )}
               >
                 {Icon && (
-                  <Icon aria-hidden="true" className="size-4 flex-none" />
+                  <Icon
+                    aria-hidden="true"
+                    className="size-3.5 flex-none md:size-4"
+                  />
                 )}
                 {option.title}
               </Link>
