@@ -12,7 +12,7 @@ import { getEvents } from "@/openapi/event/event";
 export const alt = "Un événement de l’agenda de Sandrine Rauter";
 // The size Facebook, LinkedIn and X expect (1.91:1)
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 interface Props {
   params: Promise<{ eventSlug: string }>;

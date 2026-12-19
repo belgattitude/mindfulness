@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 
@@ -81,6 +82,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
       <AppProviders>
         <MainLayout>{children}</MainLayout>
       </AppProviders>
+      <Analytics />
     </body>
   </html>
 );

@@ -139,6 +139,21 @@ const getHost = () => {
  * its cover. Used by the opengraph-image routes.
  */
 export const renderOgImage = async (props: OgImageProps) => {
+  const rendered = await renderOgPng(props);
+  // WhatsApp ignores preview images over ~300 KB: satori png are 500 KB and more,
+  // a jpeg keeps the photo and the gradient clean at a fraction of that
+  const jpeg = await sharp(await rendered.arrayBuffer())
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+  return new Response(new Uint8Array(jpeg), {
+    headers: {
+      "content-type": "image/jpeg",
+      "cache-control": "public, immutable, no-transform, max-age=31536000",
+    },
+  });
+};
+
+const renderOgPng = async (props: OgImageProps) => {
   const { eyebrow, title, subtitle, image } = props;
   const [cormorant, jakarta, jakartaMedium, logo] = await assets;
   const host = getHost();
