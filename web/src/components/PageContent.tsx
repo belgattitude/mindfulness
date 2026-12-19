@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import Link from "next/link";
-import type { FC, PropsWithChildren } from "react";
+import type { FC, PropsWithChildren, ReactNode } from "react";
 
 import { cn } from "@/components/utils";
 
@@ -11,6 +11,8 @@ type Props = {
    * section page when there is one (a one level breadcrumb)
    */
   eyebrow?: { label: string; href?: string | undefined } | undefined;
+  /** An action (share…) on the right of the eyebrow row, same level */
+  action?: ReactNode;
 } & PropsWithChildren;
 
 /**
@@ -19,13 +21,13 @@ type Props = {
  * the same rounded corners. The content paddings, to align its own content.
  */
 export const pageContentBleedClassName = clsx(
-  "-mx-4 -mt-6 sm:-mx-6 md:-mx-14 md:-mt-10",
-  "px-4 sm:px-6 md:px-14",
-  "rounded-t-lg lg:rounded-t-xl"
+  "-mx-5 -mt-6 sm:-mx-6 md:-mx-14 md:-mt-10",
+  "px-5 sm:px-6 md:px-14",
+  "sm:rounded-t-lg lg:rounded-t-xl"
 );
 
 const eyebrowClassName =
-  "text-title-color-600 mb-3 block w-fit text-xs font-medium tracking-widest uppercase";
+  "text-title-color-600 block w-fit text-xs font-medium tracking-widest uppercase";
 
 const Eyebrow: FC<{ label: string; href?: string | undefined }> = (props) => {
   const { label, href } = props;
@@ -53,7 +55,7 @@ const Eyebrow: FC<{ label: string; href?: string | undefined }> = (props) => {
 };
 
 export const PageContent: FC<Props> = (props) => {
-  const { className, children, eyebrow } = props;
+  const { className, children, eyebrow, action } = props;
   return (
     <div className="relative flex">
       <div
@@ -63,24 +65,33 @@ export const PageContent: FC<Props> = (props) => {
             // change from one page to another
             "flex min-w-0 flex-1 flex-col",
             "font-family-brand",
-            "rounded-lg lg:rounded-xl",
+            "sm:rounded-lg lg:rounded-xl",
             "bg-white/90",
             // text-color
             "text-title-color-800",
             "*:text-title-color-800",
             // padding, tight on mobile to give the text the width (see
             // pageContentBleedClassName)
-            "px-4 py-6 sm:px-6 md:px-14 md:py-10",
-            // margin, a thin green border kept around on mobile, the same
-            // on top: the header is already a band of its own
-            "m-2 sm:mx-5 sm:mt-5 md:mt-10 md:mb-0",
+            "px-5 py-6 sm:px-6 md:px-14 md:py-10",
+            // margin, none on mobile (the card spans the screen, one gutter
+            // aligned with the header), a green border around from sm
+            "m-0 sm:mx-5 sm:mt-5 sm:mb-2 md:mt-10 md:mb-0",
             "marker:text-brand-color-800 marker:mr-0",
             "shadow-lg"
           ),
           className
         )}
       >
-        {eyebrow && <Eyebrow label={eyebrow.label} href={eyebrow.href} />}
+        {(eyebrow || action) && (
+          <div className="mb-3 flex items-center justify-between gap-4">
+            {eyebrow ? (
+              <Eyebrow label={eyebrow.label} href={eyebrow.href} />
+            ) : (
+              <span />
+            )}
+            {action}
+          </div>
+        )}
         <div>{children}</div>
       </div>
     </div>

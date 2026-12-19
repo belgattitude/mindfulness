@@ -91,16 +91,18 @@ const AgendaRoute = async (props: Props) => {
   const filtersTitle = getAgendaFiltersTitle(filters);
   const agendaDescription = getAgendaDescription(filtersTitle);
   return (
-    <PageContent eyebrow={{ label: "Agenda" }}>
-      {/* Shares the url: with its filters */}
-      <div className="flex flex-col-reverse gap-4 md:flex-row md:items-start md:justify-between">
-        <EventFilters selected={filters} />
+    <PageContent
+      eyebrow={{ label: "Agenda" }}
+      action={
+        // Shares the url: with its filters
         <ShareButton
           title={filtersTitle ? `Agenda · ${filtersTitle}` : "Agenda"}
           text={agendaDescription}
-          className="self-end py-2 md:self-start"
+          className="px-3 py-1.5 text-xs md:px-4 md:py-2 md:text-sm [&_svg]:size-3.5 md:[&_svg]:size-4"
         />
-      </div>
+      }
+    >
+      <EventFilters selected={filters} />
       <HydrationBoundary state={dehydrate(queryClient)}>
         <div className="flex flex-col gap-12">
           <AgendaEventList

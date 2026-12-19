@@ -23,7 +23,7 @@ export const AboutCard: FC<{ className?: string }> = (props) => {
     <section
       className={twMerge(
         // A tinted wash fading into the page: no edge at the bottom
-        "from-brand-color-100 via-brand-color-50/60 relative isolate grid items-center gap-8 overflow-hidden bg-linear-to-b to-transparent pt-8 pb-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12 md:pt-14 md:pb-16",
+        "from-brand-color-50 relative isolate grid items-center gap-8 overflow-hidden bg-linear-to-b to-transparent pt-8 pb-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12 md:pt-14 md:pb-16",
         className
       )}
     >

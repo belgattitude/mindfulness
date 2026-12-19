@@ -163,6 +163,7 @@ const EventInfoPanel: FC<{ event: Event; status: EventStatus }> = (props) => {
           text={
             event.summary || getTextExcerpt(getBlocksText(event.description))
           }
+          className="py-1.5 text-xs md:py-2.5 md:text-sm [&_svg]:size-3.5 md:[&_svg]:size-4"
         />
       </div>
     </div>
@@ -278,7 +279,7 @@ export const EventDetail: FC<Props> = (props) => {
           <ShareButton
             title={event.displayTitle ?? event.title}
             text={shareText}
-            className="py-2"
+            className="px-3 py-1.5 text-xs md:px-4 md:py-2 md:text-sm [&_svg]:size-3.5 md:[&_svg]:size-4"
           />
         </div>
 
