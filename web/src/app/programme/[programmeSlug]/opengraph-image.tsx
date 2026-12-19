@@ -10,7 +10,7 @@ import { getProgrammes } from "@/openapi/programme/programme";
 export const alt = "Un programme de Sandrine Rauter";
 // The size Facebook, LinkedIn and X expect (1.91:1)
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 interface Props {
   params: Promise<{ programmeSlug: string }>;
