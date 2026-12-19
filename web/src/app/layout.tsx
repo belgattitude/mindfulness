@@ -1,6 +1,6 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next"
 
 import "../styles/globals.css";
 import type { ReactNode } from "react";
